@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://names.darkpawpet.com/sitemap.xml
