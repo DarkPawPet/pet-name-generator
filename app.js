@@ -19,12 +19,13 @@ function render(){
   const [heart,preview]=a.querySelectorAll('button');
   heart.onclick=()=>{if(saved.has(x.name))saved.delete(x.name);else saved.add(x.name);try{localStorage.setItem(key,JSON.stringify([...saved]))}catch{$('notice').textContent='Favorites are available in this tab only.'}
    if(only)order=order.filter(i=>saved.has(i.name));let idx=[...$('results').children].indexOf(a);render();($('results').children[idx]?.querySelector('button')||$('favorites')).focus({preventScroll:true})};
-  preview.onclick=()=>{show(x.name);$('preview').scrollIntoView({block:'center'});$('copy').focus({preventScroll:true})};$('results').append(a)
+  preview.onclick=()=>{show(x.name);$('preview').scrollIntoView({block:'center'});$('taglink').focus({preventScroll:true})};$('results').append(a)
  }
  $('more').hidden=limit>=order.length;
 }
-function show(n){$('plate').textContent=n.toUpperCase();$('chosen').textContent=n;$('copied').textContent='';$('taglink').href='https://tools.darkpawpet.com/'+($('pet').value==='Cat'?'pet-id-tag-engraving.html':'pet-collar-engraving-preview.html');$('taglink').textContent=$('pet').value==='Cat'?'Open ID tag designer':'Open collar designer'}
-$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('chosen').textContent);$('copied').textContent='Copied. Paste the name in the designer.'}catch{$('copied').textContent='Select the name above and copy it manually.'}};
+const engravingNames='Willow Maple Cedar Clover Fern Aspen Ivy Moss Hazel Sage Juniper Oakley Basil River Meadow Briar Olive Reed Birch Rowan Poppy Dahlia Laurel Pine Flora Blossom Iris Aster Lily Petal Luna Nova Orion Cosmo Comet Astra Moon Star Venus Eclipse Lyra Mars Stella Pluto Sol Aurora Halo Vega Astro Sky Celeste Sunny Rain Dusk Twilight Misty Storm Cloud Dawn Opal Mochi Biscuit Honey Pepper Cocoa Toffee Pumpkin Nori Pickles Waffles Bean Taco Chai Ginger Peach Cookie Peanut Latte Sesame Muffin Truffle Cinnamon Dumpling Mango Pancake Miso Boba Tofu Kiwi Max Bella Lucy Charlie Daisy Molly Jack Sadie Milo Lola Buddy Teddy Toby Ruby Rosie Archie Oscar Sophie Henry Emma Finn Sam Frankie George Louie Grace Ellie Alice Jasper Pearl Velvet Satin Cashmere Goldie Amber Jade Onyx Ivory Crystal Coco Hugo Dolce Bijou Silk Belle Louis Duchess Winston Prince Duke Queenie Dior Gem Sterling Chester Cleo Pip Kit Dot Bo Rue Joy Ace Bea Gus Rex Lex Lou Mae Kai Rio Ash Jax Zig Blu Nox Fox Poe Zen Nell Dex Eve Scout Winnie Pixie Merlin Hobbit Puck Tilly Sprout Wren Button Dobby Cricket Merry Pippa Robin Fable Thimble Pebble Fig Bunny Wisp Stitch Bear Mouse Shining Happy Sunshine Lucky Bubbles Spark Dash Jelly Ziggy Bingo Bonbon Skippy Bounce Doodle Zoom Poco Jolly Smiley Twinkle Wiggles Noodle Sparkle Socks Tango Zippy Baby Juno Pogo Midnight Snow Dove Oreo Marble Sherlock'.split(' ');
+function show(n){$('plate').textContent=n.toUpperCase();$('plate').style.fontSize=Math.min(9,82/n.length)+'cqw';$('chosen').textContent=n;$('copied').textContent='';$('taglink').href='https://tools.darkpawpet.com/'+($('pet').value==='Cat'?'pet-id-tag-engraving.html':'pet-collar-engraving-preview.html')+'#idea-v1-'+engravingNames.indexOf(n);$('taglink').textContent=$('pet').value==='Cat'?'Open ID tag designer':'Open collar designer'}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('chosen').textContent);$('copied').textContent='Name copied.'}catch{$('copied').textContent='Select the name above and copy it manually.'}};
 $('filters').oninput=()=>{update();show($('chosen').textContent)};
 $('filters').onsubmit=e=>{e.preventDefault();update()};
 $('more').onclick=()=>{limit+=9;render()};
@@ -32,3 +33,4 @@ $('favorites').onclick=()=>{only=!only;$('filters').reset();update();show($('cho
 $('reset').onclick=()=>{$('filters').reset();only=false;update();show('Shining')};
 const params=new URLSearchParams(location.search);if(pets[params.get('pet')])$('pet').value=params.get('pet');if(palettes[params.get('color')])$('color').value=params.get('color');
 update();show(catalog.has(params.get('name'))?params.get('name'):'Shining');
+
