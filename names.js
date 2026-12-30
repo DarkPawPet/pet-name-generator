@@ -19,4 +19,15 @@ function rank(f,saved){
  const contains=(list,n)=>list?.split(' ').includes(n);
  return all.filter(x=>(!f.only||saved.has(x.name))&&x.name.toLowerCase().includes(f.q.toLowerCase().trim())&&(!f.theme||groups.find(g=>g[0]===f.theme)?.[2].split(' ').includes(x.name))&&(!f.short||x.name.length<=4)).map(x=>({...x,score:Number(contains(palettes[f.color],x.name)||false)+Number(contains(personalities[f.trait],x.name)||false)}));
 }
-if(typeof module!=='undefined')module.exports={all,rank};
+// Sort without re-randomising on each keystroke. The optional tie order is
+// supplied only by the Shuffle button (and remains stable until the next shuffle).
+function orderNames(items, sort='match', preferred='', ties=new Map()){
+ const pet=new Set(preferred.split(' '));
+ return [...items].sort((a,b)=>{
+  if(sort==='az')return a.name.localeCompare(b.name);
+  if(sort==='length')return a.name.length-b.name.length||a.name.localeCompare(b.name);
+  return b.score-a.score||Number(pet.has(b.name))-Number(pet.has(a.name))||
+    (ties.get(a.name)??0)-(ties.get(b.name)??0)||a.name.localeCompare(b.name);
+ });
+}
+if(typeof module!=='undefined')module.exports={all,rank,orderNames};

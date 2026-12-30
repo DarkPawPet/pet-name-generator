@@ -3,7 +3,7 @@ Dog and cat name ideas by breed, color, personality and meaning for names.darkpa
 
 ## Name finder
 
-Browse 229 unique names and five curated lists. Theme, length and text filter the results. Pet, color and personality influence the order. Favorites stay in local browser storage. The plate preview is illustrative. Copy and paste the chosen name into the designer.
+Browse 229 unique names and seven curated lists. Theme, length and text filter the results. Sort by relevance, alphabet or length and explicitly shuffle the matched ideas. Favorites stay in local browser storage; filter them and copy the whole shortlist. The plate preview is illustrative. Open the designer with a catalog name or copy it manually.
 
 ## Run locally
 
