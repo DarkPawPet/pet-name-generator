@@ -10,6 +10,7 @@ function update(){
  limit=9;render();
 }
 function render(){
+ refreshFavorites()
  $('copyFavorites').disabled=!saved.size;
  $('favorites').textContent='Favorites ('+saved.size+')';$('favorites').setAttribute('aria-pressed',String(only));
  $('results').replaceChildren();
@@ -25,7 +26,30 @@ function render(){
  $('more').hidden=limit>=order.length;
 }
 const engravingNames='Willow Maple Cedar Clover Fern Aspen Ivy Moss Hazel Sage Juniper Oakley Basil River Meadow Briar Olive Reed Birch Rowan Poppy Dahlia Laurel Pine Flora Blossom Iris Aster Lily Petal Luna Nova Orion Cosmo Comet Astra Moon Star Venus Eclipse Lyra Mars Stella Pluto Sol Aurora Halo Vega Astro Sky Celeste Sunny Rain Dusk Twilight Misty Storm Cloud Dawn Opal Mochi Biscuit Honey Pepper Cocoa Toffee Pumpkin Nori Pickles Waffles Bean Taco Chai Ginger Peach Cookie Peanut Latte Sesame Muffin Truffle Cinnamon Dumpling Mango Pancake Miso Boba Tofu Kiwi Max Bella Lucy Charlie Daisy Molly Jack Sadie Milo Lola Buddy Teddy Toby Ruby Rosie Archie Oscar Sophie Henry Emma Finn Sam Frankie George Louie Grace Ellie Alice Jasper Pearl Velvet Satin Cashmere Goldie Amber Jade Onyx Ivory Crystal Coco Hugo Dolce Bijou Silk Belle Louis Duchess Winston Prince Duke Queenie Dior Gem Sterling Chester Cleo Pip Kit Dot Bo Rue Joy Ace Bea Gus Rex Lex Lou Mae Kai Rio Ash Jax Zig Blu Nox Fox Poe Zen Nell Dex Eve Scout Winnie Pixie Merlin Hobbit Puck Tilly Sprout Wren Button Dobby Cricket Merry Pippa Robin Fable Thimble Pebble Fig Bunny Wisp Stitch Bear Mouse Shining Happy Sunshine Lucky Bubbles Spark Dash Jelly Ziggy Bingo Bonbon Skippy Bounce Doodle Zoom Poco Jolly Smiley Twinkle Wiggles Noodle Sparkle Socks Tango Zippy Baby Juno Pogo Midnight Snow Dove Oreo Marble Sherlock'.split(' ');
-function show(n){$('plate').textContent=n.toUpperCase();$('plate').style.fontSize=Math.min(9,82/n.length)+'cqw';$('chosen').textContent=n;$('copied').textContent='';$('taglink').href='https://tools.darkpawpet.com/'+($('pet').value==='Cat'?'pet-id-tag-engraving.html':'pet-collar-engraving-preview.html')+'#idea-v1-'+engravingNames.indexOf(n);$('taglink').textContent=$('pet').value==='Cat'?'Open ID tag designer':'Open collar designer'}
+function refreshFavorites(){
+ const group=$('favoriteList')
+ if(!group)return
+ $('compareNames').hidden=saved.size<2
+ group.replaceChildren()
+ if(saved.size<2)return
+ for(const candidate of saved){
+  const btn=document.createElement('button')
+  btn.type='button';btn.textContent=candidate
+  btn.setAttribute('aria-pressed',candidate===$('chosen').textContent)
+  btn.onclick=()=>show(candidate);group.append(btn)
+ }
+}
+function show(n){
+ const cat=$('pet').value==='Cat',idea=engravingNames.indexOf(n)
+ const link=$('tryName')
+ if(link){
+  link.hidden=idea<0
+  link.href=cat?'https://tools.darkpawpet.com/cat-collar-harness-size-calculator.html':'https://go.darkpawpet.com/#engrave-starry/green/idea-v1-'+idea
+  link.textContent=cat?'Check cat sizes':'Try '+n+' on a dog in 3D'
+  $('nameTip').textContent=n+' · '+n.length+' letters. '+(cat?'See the name on an ID tag or check the fit of a cat collar.':'Compare how the name fits a buckle, a plate or a reflective strip.')
+  for(const btn of $('favoriteList').children)btn.setAttribute('aria-pressed',btn.textContent===n)
+ }
+ $('plate').textContent=n.toUpperCase();$('plate').style.fontSize=Math.min(9,82/n.length)+'cqw';$('chosen').textContent=n;$('copied').textContent='';$('taglink').href='https://tools.darkpawpet.com/'+($('pet').value==='Cat'?'pet-id-tag-engraving.html':'pet-collar-engraving-preview.html')+'#idea-v1-'+engravingNames.indexOf(n);$('taglink').textContent=$('pet').value==='Cat'?'Open ID tag designer':'Open collar designer'}
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('chosen').textContent);$('copied').textContent='Name copied.'}catch{$('copied').textContent='Select the name above and copy it manually.'}};
 $('filters').oninput=()=>{update();show($('chosen').textContent)};
 $('filters').onsubmit=e=>{e.preventDefault();$('sort').value='match';ties=new Map(all.map(x=>[x.name,Math.random()]));update()};
